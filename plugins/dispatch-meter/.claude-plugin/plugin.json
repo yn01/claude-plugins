@@ -1,0 +1,9 @@
+{
+  "name": "dispatch-meter",
+  "version": "0.1.0",
+  "description": "Live meter for jev-dispatch: a band above the prompt, a /dispatch pane, toasts and a status line showing how each prompt and subagent launch of this session was judged",
+  "author": {
+    "name": "Yohei Nakanishi"
+  },
+  "types": "./types/index.d.ts"
+}
