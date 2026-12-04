@@ -74,6 +74,16 @@ On every prompt, a hook asks Jev one yes/no question per MCP tool in the session
 /plugin install jev-toolscope
 ```
 
+### [dispatch-meter](./plugins/dispatch-meter) `v0.1.0`
+
+A live meter for jev-dispatch, written as a Claude Code mod (function hooks).
+
+Shows how jev-dispatch judged each prompt and each subagent launch of the current session: a band above the prompt with the latest tier, difficulty and action, a `/dispatch` pane with the session's decisions, toasts for routed launches and delegate/consult recommendations, a `jev: <tier>` status line, and a decision line under each Agent tool row. Read-only: it never blocks or changes a prompt or tool call. Requires [jev-dispatch](./plugins/jev-dispatch): the meter only reads the journal jev-dispatch writes, and stays quiet without it.
+
+```
+/plugin install dispatch-meter
+```
+
 ### [genpptx](./plugins/genpptx) `v1.4.4`
 
 Generates PowerPoint presentations from content files (meeting notes, memos).
@@ -186,6 +196,9 @@ Versions follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
 Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, Claude Code falls back to the git commit SHA.
 
 ## Changelog
+
+### 2026-11-13
+- Add **dispatch-meter** v0.1.0 — live meter for jev-dispatch as a Claude Code mod: band above the prompt, `/dispatch` pane, toasts, status line, and a decision line under Agent tool rows
 
 ### 2026-10-12
 - Update **obsidian-archive** to v1.3.0 — carry-over at session start, on by default (`carry_over`): a code-only `SessionStart` hook hands the agent the unchecked `## 未完了・次回への持ち越し` items of the project's newest note (≤ 14 days) that still has any, so a newer note with nothing open does not hide older work; skipped on resume and compaction

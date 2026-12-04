@@ -252,6 +252,22 @@
         "hook",
         "shadow-mode"
       ]
+    },
+    {
+      "name": "dispatch-meter",
+      "source": "./plugins/dispatch-meter",
+      "description": "Live meter for jev-dispatch — a band above the prompt, a /dispatch pane, toasts and a status line showing how each prompt and subagent launch of the session was judged",
+      "author": {
+        "name": "Yohei Nakanishi"
+      },
+      "keywords": [
+        "jev",
+        "jev-dispatch",
+        "mod",
+        "meter",
+        "status-line",
+        "pane"
+      ]
     }
   ]
 }
