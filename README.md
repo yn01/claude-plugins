@@ -118,7 +118,7 @@ Describe what tools you want in plain language, choose TypeScript or Python, and
 
 Tail and display MCP server stderr logs in real time.
 
-引数なしで設定済み全サーバーのログを統合表示、`--server` 指定で特定サーバーに絞ってリアルタイム監視する。
+With no arguments it shows the logs of all configured servers in one combined view; pass `--server` to monitor a single server in real time.
 
 ```
 /plugin install mcpl
