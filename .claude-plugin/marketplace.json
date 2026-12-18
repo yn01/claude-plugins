@@ -272,7 +272,7 @@
     {
       "name": "duet-proxy",
       "source": "./plugins/duet-proxy",
-      "description": "Answer-first for AskUserQuestion: a hook answers from your plain-language rules after a code guardrail, and sessions linked to Claude Duet hand every other question to Duet as a one-tap card",
+      "description": "Answer-first for AskUserQuestion: a hook answers from your plain-language rules after a code guardrail, and sessions linked to Claude Duet hand every other question to Duet as a card",
       "author": {
         "name": "Yohei Nakanishi"
       },

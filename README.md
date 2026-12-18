@@ -84,11 +84,11 @@ Shows how jev-dispatch judged each prompt and each subagent launch of the curren
 /plugin install dispatch-meter
 ```
 
-### [duet-proxy](./plugins/duet-proxy) `v0.1.0`
+### [duet-proxy](./plugins/duet-proxy) `v0.1.1`
 
 Answer-first for Claude Code questions, with Claude Duet for the rest.
 
-When Claude asks with `AskUserQuestion`, a `PreToolUse` hook answers before you see it if one of your own plain-language rules fits (project and user rule files, the stricter wins; a small model judges, and only an offered option is ever used). A code guardrail sends anything irreversible, secret or leaving the machine to you, and after an automatic answer an irreversible `Bash`/`Write`/`Edit` call asks for your approval. In a session linked to Claude Duet, a question no rule answers ends the turn as a question block that Duet shows you as a one-tap card with a recommendation. Every automatic answer is journaled; `/duet-proxy:review` lists them.
+When Claude asks with `AskUserQuestion`, a `PreToolUse` hook answers before you see it if one of your own plain-language rules fits (project and user rule files, the stricter wins; a small model judges, and only an offered option is ever used). A code guardrail sends anything irreversible, secret or leaving the machine to you, and after an automatic answer an irreversible `Bash`/`Write`/`Edit` call asks for your approval. In a session linked to Claude Duet, a question no rule answers ends the turn as a question block that Duet shows you as a card with a recommendation. Every automatic answer is journaled; `/duet-proxy:review` lists them.
 
 ```
 /plugin install duet-proxy
@@ -208,6 +208,7 @@ Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, C
 ## Changelog
 
 ### 2026-12-19
+- Update **duet-proxy** v0.1.1 — a typed prompt now unlinks a Duet-linked session (the transcript connector mark must match the prompt); rule examples and the `rules init` starter use only conditions the question can show; README notes the two taps per answer through Duet and where to upload the Duet skill
 - Add **duet-proxy** v0.1.0 — a `PreToolUse` hook answers `AskUserQuestion` from plain-language rules (project and user files, stricter wins) after a code guardrail, with a Haiku judge behind a swappable `ask()`; sessions linked to Claude Duet (`[duet]` tag) or in away mode turn unanswered questions into question blocks for one-tap cards; asks before irreversible calls after an automatic answer; JSONL journal and `review`, `rules`, `away`, `doctor` commands; Duet skill included
 
 ### 2026-11-13
