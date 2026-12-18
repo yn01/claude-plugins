@@ -1,0 +1,8 @@
+{
+  "name": "duet-proxy",
+  "version": "0.1.0",
+  "description": "Answer-first for Claude Code questions: a hook answers AskUserQuestion from your own plain-language rules, and a session linked to Claude Duet hands every other question to Duet as a one-tap card with a recommendation",
+  "author": {
+    "name": "Yohei Nakanishi"
+  }
+}
