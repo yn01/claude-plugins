@@ -1,0 +1,12 @@
+{
+  "name": "duet-proxy-light",
+  "version": "0.1.0",
+  "description": "Answer-first for Claude Code questions, in Markdown only: before asking with AskUserQuestion, Claude checks your plain-language rules and goes on with the answer they give; a session linked to Duet hands every other question to Duet as a card with a recommendation",
+  "author": {
+    "name": "Yohei Nakanishi"
+  },
+  "homepage": "https://github.com/yn01/claude-plugins/tree/main/plugins/duet-proxy-light",
+  "repository": "https://github.com/yn01/claude-plugins",
+  "license": "MIT",
+  "keywords": ["askuserquestion", "duet", "rules", "skills", "answer-first"]
+}

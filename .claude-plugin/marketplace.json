@@ -284,6 +284,21 @@
         "remote-control",
         "answer-first"
       ]
+    },
+    {
+      "name": "duet-proxy-light",
+      "source": "./plugins/duet-proxy-light",
+      "description": "Answer-first for AskUserQuestion in Markdown only: Claude checks your plain-language rules before asking and goes on with the answer they give; sessions linked to Duet hand every other question to Duet as a card",
+      "author": {
+        "name": "Yohei Nakanishi"
+      },
+      "keywords": [
+        "askuserquestion",
+        "duet",
+        "rules",
+        "skills",
+        "answer-first"
+      ]
     }
   ]
 }

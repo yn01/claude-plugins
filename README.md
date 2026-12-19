@@ -94,6 +94,16 @@ When Claude asks with `AskUserQuestion`, a `PreToolUse` hook answers before you 
 /plugin install duet-proxy
 ```
 
+### [duet-proxy-light](./plugins/duet-proxy-light) `v0.1.0`
+
+Answer-first for Claude Code questions, in Markdown only: the light edition of duet-proxy.
+
+Before Claude calls `AskUserQuestion`, the answer-first skill has it read your plain-language rules (the same files as duet-proxy; the stricter wins, and only an offered option is ever used) and go on with the answer they give. A guardrail sends anything irreversible, secret or leaving the machine to you, and after an answer from the rules Claude asks before actions that cannot be undone. When the latest message starts with `[duet]` or away mode is on, a question no rule answers ends the turn as a question block for Duet. No hooks or scripts: Claude follows instructions, so it is less strict than duet-proxy.
+
+```
+/plugin install duet-proxy-light
+```
+
 ### [genpptx](./plugins/genpptx) `v1.4.4`
 
 Generates PowerPoint presentations from content files (meeting notes, memos).
@@ -206,6 +216,9 @@ Versions follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
 Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, Claude Code falls back to the git commit SHA.
 
 ## Changelog
+
+### 2026-12-20
+- Add **duet-proxy-light** v0.1.0 — the Markdown-only edition of duet-proxy: an answer-first skill checks the duet-proxy rule files before `AskUserQuestion` (guardrail, stricter wins, only an offered option, ask before what cannot be undone after an answer from the rules), question blocks for Duet when the latest message starts with `[duet]` or away mode is on, `rules`, `away` and `review` commands, and the Duet skill; no hooks, scripts or MCP server
 
 ### 2026-12-19
 - Docs: submission guide records duet-proxy 0.1.4's portal result, that any blocking finding stops the submission at its first step, and what Verified status requires (a real company with a proven domain), so plugins with hooks or scripts stay on this marketplace
