@@ -35,6 +35,15 @@ The portal's verdicts are **blocking**, **will be refused** (can still be submit
 
 So, for a non-Verified organization, only plugins made of skills, commands and agents in Markdown, with read-only `allowed-tools`, can pass cleanly. Almost every plugin here uses hooks or scripts (ci-forge is the closest to clean). Verified status is requested in the portal under **Help and appeals → Request verified**; it needs a paid plan and a domain you can prove you own. A plugin whose value is in its hooks or scripts therefore cannot be listed until the organization is Verified.
 
+What the portal's **Help and appeals** page says about Verified (seen 2026-12-19):
+
+- "Verified means Anthropic knows your organization is a real company." It is about who you are, not a test of the plugins.
+- To request it you need a paid plan (Pro counts) and a proven domain: **Prove a domain** asks for a DNS TXT record on a domain the organization owns.
+- A person at Anthropic then checks that your legal name and website match the domain, and that none of your listings was taken down and no rejection was upheld on appeal in the past 12 months.
+- It gives: permission to ship plugins that run code on the user's machine (command hooks, local MCP servers), the Verified badge, custom icons on your plugins, and plugin names that use your own brand.
+
+**Decision for this repository:** Verified is meant for companies, and this account is an individual without a domain, so it is not pursued. Plugins with hooks or scripts (duet-proxy and most others here) stay on this marketplace only; submit to the directory only plugins made of Markdown skills, commands and agents. Custom icons are listed as a Verified benefit, so expect the listing icon to be ignored or questioned for a non-Verified organization.
+
 ## Prepare the plugin (one PR per plugin)
 
 Do this in a PR for that plugin alone, before the first save in the portal. Adding files under `plugins/<name>/` means a version bump in the plugin's `README.md` and `.claude-plugin/plugin.json`, plus the root `README.md` entry and Changelog (`hooks/pre-commit` enforces this).
