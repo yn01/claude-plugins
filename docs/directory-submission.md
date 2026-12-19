@@ -68,7 +68,7 @@ Do this in a PR for that plugin alone, before the first save in the portal. Addi
    /plugin install <name> --marketplace yn01/claude-plugins
    ```
 
-5. **Keep README images outside the plugin folder.** Put them under the repository's `assets/` and embed them by absolute URL (`https://raw.githubusercontent.com/yn01/claude-plugins/main/assets/...`), so the portal does not treat them as files the plugin could run.
+5. **Keep README images outside the plugin folder.** Put them under the repository's `assets/` and embed them by absolute URL (`https://raw.githubusercontent.com/yn01/claude-plugins/main/assets/...`), so the portal does not treat them as files the plugin could run. The image shows on GitHub only once the PR is merged: on the PR branch the `main` URL returns 404.
 
 6. **Write hooks as `command` and `args`**, not one string (portal info finding):
 
@@ -76,7 +76,9 @@ Do this in a PR for that plugin alone, before the first save in the portal. Addi
    { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/check.mjs"] }
    ```
 
-   A node file avoids the Windows problem with `bash` or `sh` hooks.
+   A node file avoids the Windows problem with `bash` or `sh` hooks. This form works on Claude Code 2.1.345. Do not add keys Claude Code does not know to a hook group, such as `"description"`: Claude Code logs `unknown keys "description" in hooks.<Event>[0] ignored` as an error (jev-dispatch 0.3.0 has this, so remove it before submitting jev-dispatch).
+
+   To check hooks headless, run `claude -p "<prompt>" --plugin-dir ./plugins/<name> --debug-file <log>` and look for `Hooks: <Event> [...] (plugin <name>@inline) finished with status 0` in the log. A `PreToolUse` hook on `AskUserQuestion` does not fire under `claude -p`: check it in an interactive session or with unit tests.
 
 7. **Avoid Anthropic product names in the listing text.** `displayName`, `description` and `author.name` must not be mistakable for a known brand. duet-proxy's description says "Duet" rather than "Claude Duet"; the README body can still name the product it integrates with.
 
@@ -107,4 +109,5 @@ Limits: one submission per repository and plugin folder; 10 submissions per orga
 
 | Plugin | Version | Date | Result |
 |---|---|---|---|
-| duet-proxy | 0.1.2 | 2026-12-19 | Portal validation only (not saved): 4 blocking, 7 will be refused, 3 warnings. Fixing what keeps the plugin's value in 0.1.3; the hooks and scripts stay and will be appealed. |
+| duet-proxy | 0.1.2 | 2026-12-19 | Portal validation only (not saved): 4 blocking, 7 will be refused, 3 warnings. |
+| duet-proxy | 0.1.3 | 2026-12-19 | PR #40: removed `allowed-tools` and `network`, moved the README image out of the plugin, hooks as `command` + `args`, icon without metadata. The hooks, scripts and the AskUserQuestion answer stay, to be appealed. Awaiting merge and Re-validate. |
