@@ -207,6 +207,9 @@ Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, C
 
 ## Changelog
 
+### 2026-12-20
+- Docs: submission guide notes that plugins listed before the portal keep receiving updates, and that their updates should not add new hooks, scripts or tool grants
+
 ### 2026-12-19
 - Docs: submission guide records duet-proxy 0.1.4's portal result, that any blocking finding stops the submission at its first step, and what Verified status requires (a real company with a proven domain), so plugins with hooks or scripts stay on this marketplace
 - Update **duet-proxy** v0.1.4 — plugin directory review fixes: the listing icon is re-encoded as a palette PNG with the same look, and the README names no image file inside the plugin

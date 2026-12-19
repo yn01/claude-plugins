@@ -44,6 +44,8 @@ What the portal's **Help and appeals** page says about Verified (seen 2026-12-19
 
 **Decision for this repository:** Verified is meant for companies, and this account is an individual without a domain, so it is not pursued. Plugins with hooks or scripts (duet-proxy and most others here) stay on this marketplace only; submit to the directory only plugins made of Markdown skills, commands and agents. Custom icons are listed as a Verified benefit, so expect the listing icon to be ignored or questioned for a non-Verified organization.
 
+**Plugins listed before the portal** keep their listing and still receive updates. An update that adds a problem can be refused, so when updating such a plugin, do not add new hooks, scripts or tool grants.
+
 ## Prepare the plugin (one PR per plugin)
 
 Do this in a PR for that plugin alone, before the first save in the portal. Adding files under `plugins/<name>/` means a version bump in the plugin's `README.md` and `.claude-plugin/plugin.json`, plus the root `README.md` entry and Changelog (`hooks/pre-commit` enforces this).
