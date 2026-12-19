@@ -2,8 +2,10 @@
 // duet-proxy — UserPromptSubmit: is this session linked to Claude Duet?
 //
 // Primary: the Duet skill starts every message to a session with "[duet]".
-// Secondary: the transcript's newest user row already carries
-//   fromConnector: true (undocumented; written before this hook runs).
+// Secondary: the transcript's newest user row carries fromConnector: true
+//   (undocumented) and its text is this prompt. The row is not always written
+//   before this hook runs, so a row with other text is an older prompt and
+//   does not count.
 // A prompt with neither was typed by the user: the session is unlinked.
 // When a linked prompt follows an open question block, it is the user's tap
 // relayed by Duet, and is journaled as 'relayed'.
@@ -46,8 +48,19 @@ function isPromptRow(row) {
   return Array.isArray(c) && c.some((b) => b?.type === 'text') && !c.some((b) => b?.type === 'tool_result');
 }
 
-/** True when the newest user prompt row of the transcript came from a connector. */
-export function newestFromConnector(transcriptPath) {
+function rowText(row) {
+  const c = row.message?.content;
+  if (typeof c === 'string') return c;
+  return c.filter((b) => b?.type === 'text').map((b) => b.text).join('\n');
+}
+
+const norm = (s) => String(s ?? '').trim();
+
+/**
+ * True when the newest user prompt row of the transcript came from a connector
+ * and, when `prompt` is given, holds that same text.
+ */
+export function newestFromConnector(transcriptPath, prompt) {
   if (!transcriptPath) return false;
   const lines = tailLines(transcriptPath);
   for (let i = lines.length - 1; i >= 0; i--) {
@@ -57,14 +70,16 @@ export function newestFromConnector(transcriptPath) {
     } catch {
       continue;
     }
-    if (isPromptRow(row)) return row.fromConnector === true;
+    if (!isPromptRow(row)) continue;
+    if (row.fromConnector !== true) return false;
+    return prompt === undefined || norm(rowText(row)) === norm(prompt);
   }
   return false;
 }
 
 export function onPrompt(input, { dir = dataDir(), now = new Date() } = {}) {
   const tagged = hasTag(input?.prompt);
-  const linked = tagged || newestFromConnector(input?.transcript_path);
+  const linked = tagged || newestFromConnector(input?.transcript_path, input?.prompt);
   const session = readSession(dir, input?.session_id);
 
   if (session.openBlock) {

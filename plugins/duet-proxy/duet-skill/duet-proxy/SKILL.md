@@ -1,11 +1,11 @@
 ---
 name: duet-proxy
-description: Relay questions from Claude Code sessions to the user as one-tap cards. Use when a Claude Code session's turn ends with a "[duet-proxy qN]" question block, when the user asks what a session is waiting on, or when sending the user's answer or any other message to a Claude Code session. Never answer a session's question on the user's behalf.
+description: Relay questions from Claude Code sessions to the user as answer cards. Use when a Claude Code session's turn ends with a "[duet-proxy qN]" question block, when the user asks what a session is waiting on, or when sending the user's answer or any other message to a Claude Code session. Never answer a session's question on the user's behalf.
 ---
 
 # duet-proxy (for Claude Duet)
 
-Claude Code sessions that run the duet-proxy plugin answer routine questions themselves, from rules the user wrote. A question that no rule answers comes to you as a **question block** at the end of the session's turn. Your job is to show it to the user as a one-tap card and send back exactly what the user picks.
+Claude Code sessions that run the duet-proxy plugin answer routine questions themselves, from rules the user wrote. A question that no rule answers comes to you as a **question block** at the end of the session's turn. Your job is to show it to the user as an answer card and send back exactly what the user picks.
 
 ## Rules you always follow
 

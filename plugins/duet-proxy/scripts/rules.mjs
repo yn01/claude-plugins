@@ -10,10 +10,10 @@ import { projectRulesPath, userRulesPath } from '../lib/paths.mjs';
 export const STARTER = `# Questions the hook may answer
 
 ## Phase done
-When asked whether to go on to the next task or phase, and the changes so far stay inside the working tree, answer "Yes".
+When the question asks whether to go on to the next task or phase, choose "Yes".
 
 ## Recommended option
-When one option is marked "(Recommended)" and choosing it changes nothing outside this machine, choose that option.
+When one option is marked "(Recommended)" and the question says the change stays on this machine, choose that option.
 
 # Always ask me
 - Estimates, deadlines, prices

@@ -21,7 +21,7 @@ export function blockInstructions(items, firstNumber, why) {
   return [
     `duet-proxy: this session is linked to Claude Duet${why ? ` (${why})` : ''}, and no rule of the user answers ${items.length > 1 ? 'these questions' : 'this question'}.`,
     'Do not ask in the terminal. Instead, end your turn with one question block per question as the LAST text of your reply, then stop and wait.',
-    'Duet reads the blocks and shows the user one-tap cards; the user\'s answer comes back as the next message.',
+    'Duet reads the blocks and shows the user answer cards; the user\'s answer comes back as the next message.',
     '',
     'Block format (field names in English, content in the user\'s language, no Markdown around it):',
     '[duet-proxy qN] <the question as a title>',

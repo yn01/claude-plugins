@@ -50,6 +50,23 @@ test('newest prompt row typed: not from a connector', () => {
   assert.equal(newestFromConnector(join(sb.base, 'missing.jsonl')), false);
 });
 
+test('a typed prompt not yet in the transcript unlinks', () => {
+  // 2026-12-19: the hook read the transcript before the typed row was written,
+  // so the newest prompt row was the earlier Duet message.
+  const sb = sandbox();
+  const t = join(sb.base, 't.jsonl');
+  writeFileSync(t, [
+    { type: 'user', fromConnector: true, textNotTyped: true, message: { content: '[duet] ask me again' } },
+    { type: 'assistant', message: { content: [{ type: 'text', text: 'done' }] } },
+  ].map((r) => JSON.stringify(r)).join('\n') + '\n');
+  runHook('prompt.mjs', { session_id: 'sess-1', prompt: '[duet] go' }, sb);
+  assert.equal(session(sb).linked, true);
+  assert.equal(newestFromConnector(t, 'hello'), false);
+  runHook('prompt.mjs', { session_id: 'sess-1', prompt: 'hello', transcript_path: t }, sb);
+  assert.equal(session(sb).linked, false);
+  assert.equal(session(sb).linkedBy, null);
+});
+
 test('the answer after an open block is journaled as relayed', () => {
   const sb = sandbox({ userRules: 'x' });
   runHook('prompt.mjs', { session_id: 'sess-1', prompt: '[duet] go' }, sb);

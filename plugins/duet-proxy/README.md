@@ -1,6 +1,6 @@
 # duet-proxy
 
-Answer-first for Claude Code questions. When Claude asks you something with `AskUserQuestion`, a hook answers it before you see it, if one of **your own plain-language rules** fits. Questions no rule answers come to you as usual, or, when you are working through **Claude Duet**, as a one-tap card with a recommendation.
+Answer-first for Claude Code questions. When Claude asks you something with `AskUserQuestion`, a hook answers it before you see it, if one of **your own plain-language rules** fits. Questions no rule answers come to you as usual, or, when you are working through **Claude Duet**, as a card with a recommendation.
 
 The aim is less of your time on routine questions, with your judgement still on every decision that matters: questions that cannot be taken back, involve secrets or leave your machine never get an automatic answer, and every automatic answer is recorded for you to review.
 
@@ -58,15 +58,14 @@ Write rules in your own words. Two files, both optional, both applied:
 # Questions the hook may answer
 
 ## Phase done
-When asked whether to go on to the next task or phase, and the changes so far
-stay inside the working tree, answer "Yes".
+When the question asks whether to go on to the next task or phase, choose "Yes".
 
 ## Recommended option
-When one option is marked "(Recommended)" and choosing it changes nothing
-outside this machine, choose that option.
+When one option is marked "(Recommended)" and the question says the change
+stays on this machine, choose that option.
 
 ## Test runner
-When asked which test runner to use in this project, choose node:test.
+When the question asks which test runner to use, choose "node:test".
 
 # Always ask me
 - Estimates, deadlines, prices
@@ -76,8 +75,12 @@ When asked which test runner to use in this project, choose node:test.
 
 Tips:
 
-- One heading per rule, then one or two sentences: **when** it applies and **which option** to pick. The heading is what the journal and the terminal line show.
-- State conditions the question itself can show ("marked (Recommended)", "inside the working tree"). The judge sees the question, its options and your rules, not your code; when a condition cannot be checked from the question, the rule does not fit.
+- One heading per rule, then one sentence in this shape: **When the question asks** <what the question text shows>, **choose** "<option label>". The heading is what the journal and the terminal line show.
+- Use only conditions the question and its options can show. The judge sees the question, its options and your rules, not your code, files or git state. A condition it cannot check from the question makes the rule not fit, so the question comes to you.
+
+  | Does not fire | Fires |
+  |---|---|
+  | When asked whether to go on, and the changes so far stay inside the working tree, answer "Yes". | When the question asks whether to go on to the next task or phase, choose "Yes". |
 - A list under a heading such as "Always ask me" sends matching questions to you.
 
 ## Working with Claude Duet
@@ -97,9 +100,11 @@ With Claude Duet you can start Claude Code sessions from claude.ai and hear back
 
 3. **Card.** Duet is woken when a session it messaged ends its turn, reads the block and shows you a card with the recommendation first. Your tap goes back to the session as `[duet] q3: A`. Duet never answers for you.
 
+   Duet asks you to allow each message it sends to a session, so an answer takes two taps: the option on the card, then **Allow** on Duet's send card.
+
 ### The Duet skill
 
-Duet reads skills from your claude.ai account, not Claude Code plugins. Upload the folder [`duet-skill/duet-proxy/`](duet-skill/duet-proxy/) (`SKILL.md` plus `references/`) as a skill in claude.ai. It teaches Duet to read question blocks, build one-tap cards, start every message to a session with `[duet]`, and never answer on your behalf.
+Duet reads skills from your claude.ai account, not Claude Code plugins. Zip the folder [`duet-skill/duet-proxy/`](duet-skill/duet-proxy/) (`SKILL.md` plus `references/`) and upload it in claude.ai under **Plugins → Add → Upload plugin**. It teaches Duet to read question blocks, build answer cards, start every message to a session with `[duet]`, and never answer on your behalf.
 
 ### Away mode
 
@@ -192,6 +197,12 @@ cd plugins/duet-proxy && node --test
 The tests feed hook JSON on stdin and check the output, with a fake `claude` as the judge.
 
 ## Changelog
+
+### v0.1.1
+
+- Fix: a prompt you type in a linked session now unlinks it. The transcript connector mark counts only when that row holds the same text as the prompt, because the row is not always written before the hook runs.
+- Rule examples in the README and the `rules init` starter use only conditions the question can show; a table shows a rule that does not fire and one that does.
+- The README says that an answer through Duet takes two taps (the card, then Duet's Allow), and where to upload the Duet skill.
 
 ### v0.1.0
 
