@@ -17,7 +17,7 @@ Official docs: [Publish and distribute a plugin](https://code.claude.com/docs/en
 
 This account's organization is **not Verified**. The portal's own checks are far stricter than `claude plugin validate --strict` for such an organization, and the docs above do not spell this out. From the portal's findings on duet-proxy:
 
-**Blocking unless the organization is Verified** (fix, or the submission cannot continue):
+**Blocking unless the organization is Verified** (fix, or the submission cannot continue: with any blocking finding, **Next** on the Source step shows "Fix this to continue: Fix N blocking issues and re-validate", so it cannot be submitted or appealed):
 
 - **Hooks of any type.** Command hooks are refused, and changing the hook type does not help. Instructions for Claude belong in a skill or a slash command instead.
 - **Scripts and programs.** Only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO images are allowed. A file is also refused if it starts with `#!`, if the plugin's text names it in a shell or interpreter command, if it has code outside a fenced block, or if it is a package manager file (`package-lock.json`, `requirements.txt` and the like), a build file, or `CLAUDE.md` / `AGENTS.md`. Files other than images may total 500 KiB.
@@ -33,7 +33,16 @@ This account's organization is **not Verified**. The portal's own checks are far
 
 The portal's verdicts are **blocking**, **will be refused** (can still be submitted and appealed), **warning** and **info**. It validates the tracked branch at a commit (`main @ <sha>`), and **Re-validate** reruns it after a push.
 
-So, for a non-Verified organization, only plugins made of skills, commands and agents in Markdown, with read-only `allowed-tools`, can pass cleanly. Almost every plugin here uses hooks or scripts (ci-forge is the closest to clean). Verified status is requested in the portal under **Help and appeals → Request verified**; it needs a paid plan and a domain you can prove you own.
+So, for a non-Verified organization, only plugins made of skills, commands and agents in Markdown, with read-only `allowed-tools`, can pass cleanly. Almost every plugin here uses hooks or scripts (ci-forge is the closest to clean). Verified status is requested in the portal under **Help and appeals → Request verified**; it needs a paid plan and a domain you can prove you own. A plugin whose value is in its hooks or scripts therefore cannot be listed until the organization is Verified.
+
+What the portal's **Help and appeals** page says about Verified (seen 2026-12-19):
+
+- "Verified means Anthropic knows your organization is a real company." It is about who you are, not a test of the plugins.
+- To request it you need a paid plan (Pro counts) and a proven domain: **Prove a domain** asks for a DNS TXT record on a domain the organization owns.
+- A person at Anthropic then checks that your legal name and website match the domain, and that none of your listings was taken down and no rejection was upheld on appeal in the past 12 months.
+- It gives: permission to ship plugins that run code on the user's machine (command hooks, local MCP servers), the Verified badge, custom icons on your plugins, and plugin names that use your own brand.
+
+**Decision for this repository:** Verified is meant for companies, and this account is an individual without a domain, so it is not pursued. Plugins with hooks or scripts (duet-proxy and most others here) stay on this marketplace only; submit to the directory only plugins made of Markdown skills, commands and agents. Custom icons are listed as a Verified benefit, so expect the listing icon to be ignored or questioned for a non-Verified organization.
 
 ## Prepare the plugin (one PR per plugin)
 
@@ -122,3 +131,4 @@ Limits: one submission per repository and plugin folder; 10 submissions per orga
 |---|---|---|---|
 | duet-proxy | 0.1.2 | 2026-12-19 | Portal validation only (not saved): 4 blocking, 7 will be refused, 3 warnings. |
 | duet-proxy | 0.1.3 | 2026-12-19 | PR #40: removed `allowed-tools` and `network`, moved the README image out of the plugin, hooks as `command` + `args`, icon without metadata. Re-validate (`main @ e7549d8`): 2 blocking (command hooks, scripts), 3 will be refused (hook approves tool calls, README names an image, scripts not followed), 3 warnings (guard hook not inspected, icon `\|SH` bytes, credential). |
+| duet-proxy | 0.1.4 | 2026-12-19 | PR #41 (palette icon) and PR #42 (no image path in the README). Re-validate (`main @ 91d2de6`): 2 blocking (command hooks, scripts), 2 will be refused (hook approves tool calls, scripts not followed), 2 warnings (guard hook not inspected, credential); the icon passed as info. **Next** was refused for the 2 blocking findings, so the plugin could not be submitted. |
