@@ -218,6 +218,7 @@ Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, C
 ## Changelog
 
 ### 2026-12-20
+- Docs: submission guide records the duet-proxy-light submission, the portal's six steps as they appear, validating a PR branch before merging, and how to check a skill headless
 - Add **duet-proxy-light** v0.1.0 — the Markdown-only edition of duet-proxy: an answer-first skill checks the duet-proxy rule files before `AskUserQuestion` (guardrail, stricter wins, only an offered option, ask before what cannot be undone after an answer from the rules), question blocks for Duet when the latest message starts with `[duet]` or away mode is on, `rules`, `away` and `review` commands, and the Duet skill; no hooks, scripts or MCP server
 
 ### 2026-12-19

@@ -106,22 +106,25 @@ Do this in a PR for that plugin alone, before the first save in the portal. Addi
 
 9. **Reading the user's credentials** (for example `ANTHROPIC_API_KEY` from the environment) is a warning, not a block, for a first version: the portal prefers a `userConfig` option with `sensitive: true`. An update that later sends the credential to a new site can be refused.
 
+10. **Checking a skill headless:** pass `--allowedTools` including `Skill` to `claude -p`. Without it the skill does not start, Claude reads the files the skill names on its own, and the result (such as a block format) drifts. The first use of a plugin skill may ask for `Skill(<plugin>:<skill>)` permission; say so in the README. Name locations in a skill plainly (for example "the folder the session started in", not "the project"), or Claude has to guess between the working directory and the git root.
+
 ## Submit in the portal
 
 The user does this step: it needs their GitHub connection, their contact email and their consent to the directory terms.
 
 1. Have a paid plan (Pro, Max, Ultra, Team or Enterprise) and GitHub connected on claude.ai. The repository must be public before the listing goes live (`yn01/claude-plugins` is).
-2. **Submit new** → **Plugin bundle** (Step 1 of 6). The form is kept only until the browser tab closes.
-3. **Source:** repository `https://github.com/yn01/claude-plugins`, plugin path `plugins/<name>`, branch empty (the default branch is tracked). Pasting `https://github.com/yn01/claude-plugins/tree/main/plugins/<name>` fills all three. Select **Validate**, fix findings in a PR, then **Re-validate**.
-4. **Auto-publish passing versions** (on by default): later versions that pass go live without a manual Publish. The first version is published by you or a reviewer. The tracked branch is checked about every 6 hours; connecting the Claude GitHub App on the plugin's page picks pushes up in minutes.
-5. **Listing details** are read from `plugin.json` and the README.
-6. **Data handling:** whether the plugin reads or stores personal data, sends data to undeclared services, how long data is kept, and whether it is meant for people under 18. Answer from the code. duet-proxy's answers:
-   - Sends the question text and the user's rules to Anthropic's API through `claude -p`.
-   - Keeps a decision journal (`journal.jsonl`) locally under `~/.claude/plugins/data/`.
-   - Sends nothing to undeclared services.
-   - Not meant for people under 18.
-7. **Compliance:** a contact email and the four acknowledgements.
-8. **Review and submit:** choose the update method (GitHub push webhook, the default, or scheduled check only), then **Submit for review**. Findings marked "will be refused" can be submitted as they are and appealed.
+2. **Validate the PR branch before merging.** In **Submit new** → **Plugin bundle**, set the plugin path and put the PR's branch in **Branch or tag**, then **Validate** without selecting **Next**. Fix blocking findings on the branch, merge, then set the branch back to `main` (or leave it empty) and validate again before going on: the branch in that field is the one the directory tracks.
+3. **Step 1, Source:** repository `https://github.com/yn01/claude-plugins`, plugin path `plugins/<name>`, branch empty (the default branch is tracked). Pasting `https://github.com/yn01/claude-plugins/tree/main/plugins/<name>` fills all three. Any blocking finding stops **Next** here. The form is kept only in that browser tab until it is saved; **Next** from this step saves it and fixes the icon.
+   - **Auto-publish passing versions** (on by default) is set here: later versions that pass their checks go live without a manual Publish. It does not apply to the first version, which you or a reviewer publish.
+4. **Step 2, Content:** shows the skills, commands, hooks and MCP servers people will install. Marking them as looking right is optional. Only `skills/` counts as skills: other Markdown folders, such as a skill meant for upload elsewhere, are not listed.
+5. **Step 3, Listing:** read-only, from `plugin.json` and the README: name (from `name`, or `displayName`), author, description, keywords, README, and links (`homepage`, `repository`, and optional `privacyPolicyUrl`, `supportUrl`, `documentationUrl`, `termsOfServiceUrl`). Classification is filled in after submitting, or from a `classification` block in `plugin.json`. To change anything, edit the plugin and validate again.
+6. **Step 4, Data handling:** four questions: personal data (No, Reads only, Reads and stores), data sent to a service other than declared connectors (No, or Yes and listed in the README), how long your service keeps data from Claude (Not retained, Under 30 days, Longer), and whether it is meant for users under 18. Answer from the code.
+   - duet-proxy (not submitted): sends the question text and the user's rules to Anthropic's API through `claude -p`; keeps a local journal; nothing to undeclared services; not for under 18.
+   - duet-proxy-light: No, No, Not retained, No.
+7. **Step 5, Compliance:** a contact email (not shown publicly) and four acknowledgements: the Software Directory Terms and Directory Policy, that the plugin's privacy policy describes the data it handles, that it does not exfiltrate credentials or run code outside its declared MCP servers, and that Anthropic may email you.
+8. **Step 6, Review and submit:** a summary of every step with **Change** links, then **Submit for review**. Automated checks run first and can hold or refuse the version.
+
+After submitting, the plugin's page shows Submitted → Security scan → In review → Live. Without the Claude GitHub App, updates are "Scheduled check only" (about every 6 hours); connect the app on that page once the plugin is published. For a non-Verified organization the icon shows "Icon: Waiting for review".
 
 Limits: one submission per repository and plugin folder; 10 submissions per organization per 24 hours, drafts included.
 
@@ -132,3 +135,4 @@ Limits: one submission per repository and plugin folder; 10 submissions per orga
 | duet-proxy | 0.1.2 | 2026-12-19 | Portal validation only (not saved): 4 blocking, 7 will be refused, 3 warnings. |
 | duet-proxy | 0.1.3 | 2026-12-19 | PR #40: removed `allowed-tools` and `network`, moved the README image out of the plugin, hooks as `command` + `args`, icon without metadata. Re-validate (`main @ e7549d8`): 2 blocking (command hooks, scripts), 3 will be refused (hook approves tool calls, README names an image, scripts not followed), 3 warnings (guard hook not inspected, icon `\|SH` bytes, credential). |
 | duet-proxy | 0.1.4 | 2026-12-19 | PR #41 (palette icon) and PR #42 (no image path in the README). Re-validate (`main @ 91d2de6`): 2 blocking (command hooks, scripts), 2 will be refused (hook approves tool calls, scripts not followed), 2 warnings (guard hook not inspected, credential); the icon passed as info. **Next** was refused for the 2 blocking findings, so the plugin could not be submitted. |
+| duet-proxy-light | 0.1.0 | 2026-12-20 | PR #45: a Markdown-only version of duet-proxy (one skill, three commands, no hooks, scripts or MCP servers). Validated on the PR branch before merging, then on `main @ 3be83fa`: 7 checks passed, no blocking, refused or warnings; only the icon info finding. **Submitted for review**; security scan running, icon waiting for review. |
