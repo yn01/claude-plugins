@@ -4,7 +4,7 @@ Answer-first for Claude Code questions. When Claude asks you something with `Ask
 
 The aim is less of your time on routine questions, with your judgement still on every decision that matters: questions that cannot be taken back, involve secrets or leave your machine never get an automatic answer, and every automatic answer is recorded for you to review.
 
-![duet-proxy overview](assets/duet-proxy-overview.png)
+![duet-proxy overview](https://raw.githubusercontent.com/yn01/claude-plugins/main/assets/duet-proxy/overview.png)
 
 ```
 /plugin install duet-proxy --marketplace yn01/claude-plugins
@@ -153,6 +153,12 @@ Optional settings in `<data dir>/config.json` (the data directory is shown by `/
 
 The judge is split into two halves: building the question list (`buildQuestions` in `lib/judge.mjs`, in the System One question format: `noul` and `choice` questions with criteria) and `ask({ endpoint, apiKey, model, state, questions, timeoutMs })`, which never throws and returns `{ ok: true, answers }` or `{ ok: false, reason }`. To judge with a System One model instead of `claude -p`, pass an `ask()` with that shape to `judge()`; the rest of the plugin does not change.
 
+## Data sent
+
+- **To Anthropic, only through `claude -p`.** When a rule file exists and a question passes the guardrail, the judge sends the question text, its options and your rule files to the Anthropic API (`api.anthropic.com`) through a `claude -p` child, with your API key or your Claude Code sign-in. Nothing else leaves your machine.
+- **Kept on your machine.** The journal (`journal.jsonl`), session link state and settings stay in the plugin data directory under `~/.claude/plugins/data/`.
+- **Duet.** Question blocks reach Duet through your own Claude Code session (Remote Control), not through the plugin.
+
 ## Journal
 
 Every question event is one line of `<data dir>/journal.jsonl`:
@@ -196,6 +202,10 @@ cd plugins/duet-proxy && node --test
 The tests feed hook JSON on stdin and check the output, with a fake `claude` as the judge.
 
 ## Changelog
+
+### v0.1.3
+
+- Plugin directory review fixes: commands no longer pre-approve tools (`allowed-tools` removed), so Claude Code asks as usual when a command runs a script; `network` is removed from `plugin.json` and the README has a "Data sent" section; hooks run as `node` with the script in `args`; the overview image moved out of the plugin folder; the icon has no metadata chunks.
 
 ### v0.1.2
 

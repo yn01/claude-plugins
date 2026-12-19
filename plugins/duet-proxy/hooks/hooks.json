@@ -5,8 +5,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs\"",
-            "timeout": 5
+            "command": "node",
+            "timeout": 5,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"
+            ]
           }
         ]
       }
@@ -16,8 +19,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/prompt.mjs\"",
-            "timeout": 5
+            "command": "node",
+            "timeout": 5,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/prompt.mjs"
+            ]
           }
         ]
       }
@@ -28,8 +34,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/ask.mjs\"",
-            "timeout": 40
+            "command": "node",
+            "timeout": 40,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/ask.mjs"
+            ]
           }
         ]
       },
@@ -38,8 +47,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs\"",
-            "timeout": 5
+            "command": "node",
+            "timeout": 5,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"
+            ]
           }
         ]
       }

@@ -1,7 +1,6 @@
 ---
 description: Turn duet-proxy's away mode on or off — while on, questions no rule answers go to Claude Duet as question blocks in every session
 argument-hint: "[on | off | status]"
-allowed-tools: Bash
 ---
 # /duet-proxy:away
 
