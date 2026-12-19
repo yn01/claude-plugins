@@ -42,3 +42,7 @@ All work in this repository follows GitHub Flow.
 - **CI must pass before merge** (`marketplace-validate`, `repo-hygiene`).
 - **A new plugin is added to `.claude-plugin/marketplace.json` only in the PR that makes it ready to use.** Until then its work stays on its branch.
 - **After a merge**, delete the branch and start the next change from the updated `main`. If a branch's PR was merged and more work is needed, start a new branch from `main` rather than reusing the merged one.
+
+## Directory Submission
+
+To list a plugin in Anthropic's plugin directory (claude.ai/directory/manage), follow [docs/directory-submission.md](docs/directory-submission.md). The shared listing icon is `assets/icons/shimaenaga.png`: copy it to `plugins/<name>/.claude-plugin/icon.png` in that plugin's preparation PR, before the first save in the portal (the icon cannot be changed afterwards). The portal is much stricter than `claude plugin validate --strict` for this non-Verified organization (no hooks, no scripts, no `allowed-tools` beyond Read/Grep/Glob/LS, no `network` field): read the guide's "What a non-Verified organization can ship" before preparing a plugin, and add what each submission teaches to the guide and its submission log.

@@ -208,6 +208,7 @@ Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, C
 ## Changelog
 
 ### 2026-12-19
+- Docs: plugin directory submission guide (`docs/directory-submission.md`), including the developer portal's limits for non-Verified organizations, and the shared listing icon (`assets/icons/shimaenaga.png`, metadata stripped)
 - Update **duet-proxy** v0.1.2 — plugin directory preparation: listing icon, `network.hosts` declares `api.anthropic.com` for the judge, one-step install line in the README, and the description says "Duet" in place of "Claude Duet"
 - Update **duet-proxy** v0.1.1 — a typed prompt now unlinks a Duet-linked session (the transcript connector mark must match the prompt); rule examples and the `rules init` starter use only conditions the question can show; README notes the two taps per answer through Duet and where to upload the Duet skill
 - Add **duet-proxy** v0.1.0 — a `PreToolUse` hook answers `AskUserQuestion` from plain-language rules (project and user files, stricter wins) after a code guardrail, with a Haiku judge behind a swappable `ask()`; sessions linked to Claude Duet (`[duet]` tag) or in away mode turn unanswered questions into question blocks for one-tap cards; asks before irreversible calls after an automatic answer; JSONL journal and `review`, `rules`, `away`, `doctor` commands; Duet skill included
