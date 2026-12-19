@@ -1,7 +1,6 @@
 ---
 description: Show duet-proxy's rule files (project and user), or create a starter file to edit
 argument-hint: "[init project | init user]"
-allowed-tools: Bash, Read, Edit
 ---
 # /duet-proxy:rules
 

@@ -1,7 +1,6 @@
 ---
 description: List the questions duet-proxy's hook answered for you, show one in detail, or mark them reviewed
 argument-hint: "[all | N | ok]"
-allowed-tools: Bash
 ---
 # /duet-proxy:review
 

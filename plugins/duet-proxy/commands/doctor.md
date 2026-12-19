@@ -1,7 +1,6 @@
 ---
 description: Check duet-proxy's setup — Claude Code version, rule files, judge backend, away mode, journal — and optionally probe the judge once
 argument-hint: "[probe]"
-allowed-tools: Bash
 ---
 # /duet-proxy:doctor
 
