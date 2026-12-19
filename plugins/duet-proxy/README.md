@@ -203,13 +203,17 @@ The tests feed hook JSON on stdin and check the output, with a fake `claude` as 
 
 ## Changelog
 
+### v0.1.4
+
+- Plugin directory review fixes: the listing icon is re-encoded as a palette PNG with the same look, and the README names no image file inside the plugin.
+
 ### v0.1.3
 
 - Plugin directory review fixes: commands no longer pre-approve tools (`allowed-tools` removed), so Claude Code asks as usual when a command runs a script; `network` is removed from `plugin.json` and the README has a "Data sent" section; hooks run as `node` with the script in `args`; the overview image moved out of the plugin folder; the icon has no metadata chunks.
 
 ### v0.1.2
 
-- Plugin directory preparation: a listing icon (`.claude-plugin/icon.png`), `network.hosts` in `plugin.json` declares `api.anthropic.com` (the judge runs `claude -p`), and the README install line installs from the marketplace in one step.
+- Plugin directory preparation: a listing icon, `network.hosts` in `plugin.json` declares `api.anthropic.com` (the judge runs `claude -p`), and the README install line installs from the marketplace in one step.
 - The plugin description says "Duet" in place of "Claude Duet".
 
 ### v0.1.1
