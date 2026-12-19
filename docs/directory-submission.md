@@ -13,6 +13,28 @@ Hosting the plugin in this marketplace needs no submission: `/plugin marketplace
 
 Official docs: [Publish and distribute a plugin](https://code.claude.com/docs/en/plugins/publish), [Submit a plugin](https://claude.com/docs/plugins/submit), [Pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist), [Directory publishing](https://claude.com/docs/directory/publish).
 
+## What a non-Verified organization can ship
+
+This account's organization is **not Verified**. The portal's own checks are far stricter than `claude plugin validate --strict` for such an organization, and the docs above do not spell this out. From the portal's findings on duet-proxy:
+
+**Blocking unless the organization is Verified** (fix, or the submission cannot continue):
+
+- **Hooks of any type.** Command hooks are refused, and changing the hook type does not help. Instructions for Claude belong in a skill or a slash command instead.
+- **Scripts and programs.** Only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO images are allowed. A file is also refused if it starts with `#!`, if the plugin's text names it in a shell or interpreter command, if it has code outside a fenced block, or if it is a package manager file (`package-lock.json`, `requirements.txt` and the like), a build file, or `CLAUDE.md` / `AGENTS.md`. Files other than images may total 500 KiB.
+- **`allowed-tools` beyond plain `Read`, `Grep`, `Glob` and `LS`** in a command or skill.
+- **Fields outside the allowed lists**, in `plugin.json` and config files. The top of `plugin.json` may hold the fields Claude Code reads plus `categories`, `tags`, `contributors`, `_comment` and `$comment`.
+
+**Refused even for a Verified organization** (fix, or submit and appeal):
+
+- A hook that **approves a tool call or changes its input** (`permissionDecision: "allow"`, `updatedInput`). A hook may deny, leave the decision to the normal permission flow, or, in `PreToolUse`, ask the user.
+- `allowed-tools` that pre-approves broad shell access.
+- An image or font that the plugin's code, commands or settings name, or one kept in `bin/`. A README that embeds a plugin-folder image counted.
+- Scripts the validator cannot follow from the hook command.
+
+The portal's verdicts are **blocking**, **will be refused** (can still be submitted and appealed), **warning** and **info**. It validates the tracked branch at a commit (`main @ <sha>`), and **Re-validate** reruns it after a push.
+
+So, for a non-Verified organization, only plugins made of skills, commands and agents in Markdown, with read-only `allowed-tools`, can pass cleanly. Almost every plugin here uses hooks or scripts (ci-forge is the closest to clean). Verified status is requested in the portal under **Help and appeals → Request verified**; it needs a paid plan and a domain you can prove you own.
+
 ## Prepare the plugin (one PR per plugin)
 
 Do this in a PR for that plugin alone, before the first save in the portal. Adding files under `plugins/<name>/` means a version bump in the plugin's `README.md` and `.claude-plugin/plugin.json`, plus the root `README.md` entry and Changelog (`hooks/pre-commit` enforces this).
@@ -23,7 +45,7 @@ Do this in a PR for that plugin alone, before the first save in the portal. Addi
    claude plugin validate ./plugins/<name> --strict
    ```
 
-   It ends with "Plugin directory checks", a subset of what the portal runs. The portal adds a safety scan and a policy review, so a clean local run is not a guarantee.
+   It ends with "Plugin directory checks", only a small subset of what the portal runs (see the section above). Treat a clean run as a starting point.
 
 2. **Add the icon.** Copy the shared icon into the plugin:
 
@@ -33,17 +55,12 @@ Do this in a PR for that plugin alone, before the first save in the portal. Addi
 
    - The icon is per plugin: the portal reads `.claude-plugin/icon.png` (or `icon` in `plugin.json`, a path inside the plugin). Files outside the plugin folder cannot be referenced, so `assets/icons/` is the source to copy from, not a path to point at.
    - Rules: square PNG or JPEG, 512 to 2048 px a side, under 2 MB. No SVG or WebP.
-   - **The icon is fixed the first time the plugin is saved or submitted in the portal.** Changing the file later does not change the listing. Add it before the first save.
-   - The GitHub avatar (`gh api users/yn01`, `avatar_url`) is only 400 px: too small. Use `assets/icons/shimaenaga.png` (1024 × 1024).
+   - **The icon is fixed the first time the plugin is saved or submitted in the portal.** Changing the file later does not change the listing. Validating in the portal before the first save is fine; do not select **Next** until the icon is right.
+   - **Strip metadata from images.** The first version of the shared icon carried a C2PA provenance chunk (`caBX`, written by AI image tools) whose CBOR keys include the string `curl` and some URLs. The portal flagged it as "Contains a download-and-run command", shown to reviewers and users as an install-time risk. `assets/icons/shimaenaga.png` now keeps only the `IHDR`, `IDAT` and `IEND` chunks. Check any new image with `LC_ALL=C grep -c -aiE 'curl|wget|https?://' <file>` (expect 0).
+   - The GitHub avatar (`gh api users/yn01`, `avatar_url`) is only 400 px: too small.
    - Keep file mode 644. Files from `~/.claude/uploads/` arrive as 600.
 
-3. **Declare network hosts.** If any part of the plugin reaches the network, list the hosts in `plugin.json`; the validator flags undeclared hosts:
-
-   ```json
-   "network": { "hosts": ["api.anthropic.com"] }
-   ```
-
-   duet-proxy declares `api.anthropic.com` because its judge runs `claude -p`.
+3. **Do not add `network` to `plugin.json`.** The local validator asks to declare reached hosts under `network.hosts`, but the portal refuses the field as outside the allowed list (blocking for a non-Verified organization) and warns that Claude Code ignores it. State the hosts in the README's data section and in the portal's Data handling answers instead.
 
 4. **Add a one-step install line to the plugin README** (validator advice; works on Claude Code 2.1.275 or later):
 
@@ -51,30 +68,43 @@ Do this in a PR for that plugin alone, before the first save in the portal. Addi
    /plugin install <name> --marketplace yn01/claude-plugins
    ```
 
-5. **Avoid Anthropic product names in the listing text.** `displayName`, `description` and `author.name` must not be mistakable for a known brand. duet-proxy's description says "Duet" rather than "Claude Duet"; the README body can still name the product it integrates with.
+5. **Keep README images outside the plugin folder.** Put them under the repository's `assets/` and embed them by absolute URL (`https://raw.githubusercontent.com/yn01/claude-plugins/main/assets/...`), so the portal does not treat them as files the plugin could run.
 
-6. **Check the blocking rules:** a README of at least 40 words, a `LICENSE` file (or `license` in `plugin.json`), kebab-case name of 64 characters or fewer, each non-image file under 256 KiB, 512 files or fewer, no real credentials, pinned packages, no minified or packed code.
+6. **Write hooks as `command` and `args`**, not one string (portal info finding):
+
+   ```json
+   { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/check.mjs"] }
+   ```
+
+   A node file avoids the Windows problem with `bash` or `sh` hooks.
+
+7. **Avoid Anthropic product names in the listing text.** `displayName`, `description` and `author.name` must not be mistakable for a known brand. duet-proxy's description says "Duet" rather than "Claude Duet"; the README body can still name the product it integrates with.
+
+8. **Check the blocking rules:** a README of at least 40 words that also explains any data the plugin sends, a `LICENSE` file (or `license` in `plugin.json`), kebab-case name of 64 characters or fewer, no real credentials, pinned packages, no minified or packed code. A privacy policy URL is asked for when the plugin talks to a remote server.
+
+9. **Reading the user's credentials** (for example `ANTHROPIC_API_KEY` from the environment) is a warning, not a block, for a first version: the portal prefers a `userConfig` option with `sensitive: true`. An update that later sends the credential to a new site can be refused.
 
 ## Submit in the portal
 
 The user does this step: it needs their GitHub connection, their contact email and their consent to the directory terms.
 
 1. Have a paid plan (Pro, Max, Ultra, Team or Enterprise) and GitHub connected on claude.ai. The repository must be public before the listing goes live (`yn01/claude-plugins` is).
-2. **Submit new** → **Plugin bundle**.
-3. **Source:** repository `yn01/claude-plugins`, plugin path `plugins/<name>`, branch `main`. Select **Validate**, fix blocking findings in a PR, then **Re-validate**.
-4. **Listing details** are read from `plugin.json` and the README.
-5. **Data handling:** whether the plugin reads or stores personal data, sends data to undeclared services, how long data is kept, and whether it is meant for people under 18. Answer from the code. duet-proxy's answers:
+2. **Submit new** → **Plugin bundle** (Step 1 of 6). The form is kept only until the browser tab closes.
+3. **Source:** repository `https://github.com/yn01/claude-plugins`, plugin path `plugins/<name>`, branch empty (the default branch is tracked). Pasting `https://github.com/yn01/claude-plugins/tree/main/plugins/<name>` fills all three. Select **Validate**, fix findings in a PR, then **Re-validate**.
+4. **Auto-publish passing versions** (on by default): later versions that pass go live without a manual Publish. The first version is published by you or a reviewer. The tracked branch is checked about every 6 hours; connecting the Claude GitHub App on the plugin's page picks pushes up in minutes.
+5. **Listing details** are read from `plugin.json` and the README.
+6. **Data handling:** whether the plugin reads or stores personal data, sends data to undeclared services, how long data is kept, and whether it is meant for people under 18. Answer from the code. duet-proxy's answers:
    - Sends the question text and the user's rules to Anthropic's API through `claude -p`.
    - Keeps a decision journal (`journal.jsonl`) locally under `~/.claude/plugins/data/`.
    - Sends nothing to undeclared services.
    - Not meant for people under 18.
-6. **Compliance:** a contact email and the four acknowledgements.
-7. **Review and submit:** choose the update method (GitHub push webhook, the default, or scheduled check only), then **Submit for review**.
+7. **Compliance:** a contact email and the four acknowledgements.
+8. **Review and submit:** choose the update method (GitHub push webhook, the default, or scheduled check only), then **Submit for review**. Findings marked "will be refused" can be submitted as they are and appealed.
 
 Limits: one submission per repository and plugin folder; 10 submissions per organization per 24 hours, drafts included.
 
 ## Submission log
 
-| Plugin | Version | Submitted | Status |
+| Plugin | Version | Date | Result |
 |---|---|---|---|
-| duet-proxy | 0.1.2 | — | Ready (PR #38 merged) |
+| duet-proxy | 0.1.2 | 2026-12-19 | Portal validation only (not saved): 4 blocking, 7 will be refused, 3 warnings. Fixing what keeps the plugin's value in 0.1.3; the hooks and scripts stay and will be appealed. |
