@@ -7,8 +7,7 @@ The aim is less of your time on routine questions, with your judgement still on 
 ![duet-proxy overview](assets/duet-proxy-overview.png)
 
 ```
-/plugin marketplace add yn01/claude-plugins
-/plugin install duet-proxy
+/plugin install duet-proxy --marketplace yn01/claude-plugins
 ```
 
 ## What happens to a question
@@ -197,6 +196,11 @@ cd plugins/duet-proxy && node --test
 The tests feed hook JSON on stdin and check the output, with a fake `claude` as the judge.
 
 ## Changelog
+
+### v0.1.2
+
+- Plugin directory preparation: a listing icon (`.claude-plugin/icon.png`), `network.hosts` in `plugin.json` declares `api.anthropic.com` (the judge runs `claude -p`), and the README install line installs from the marketplace in one step.
+- The plugin description says "Duet" in place of "Claude Duet".
 
 ### v0.1.1
 
