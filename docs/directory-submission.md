@@ -56,7 +56,18 @@ Do this in a PR for that plugin alone, before the first save in the portal. Addi
    - The icon is per plugin: the portal reads `.claude-plugin/icon.png` (or `icon` in `plugin.json`, a path inside the plugin). Files outside the plugin folder cannot be referenced, so `assets/icons/` is the source to copy from, not a path to point at.
    - Rules: square PNG or JPEG, 512 to 2048 px a side, under 2 MB. No SVG or WebP.
    - **The icon is fixed the first time the plugin is saved or submitted in the portal.** Changing the file later does not change the listing. Validating in the portal before the first save is fine; do not select **Next** until the icon is right.
-   - **Strip metadata from images.** The first version of the shared icon carried a C2PA provenance chunk (`caBX`, written by AI image tools) whose CBOR keys include the string `curl` and some URLs. The portal flagged it as "Contains a download-and-run command", shown to reviewers and users as an install-time risk. `assets/icons/shimaenaga.png` now keeps only the `IHDR`, `IDAT` and `IEND` chunks. Check any new image with `LC_ALL=C grep -c -aiE 'curl|wget|https?://' <file>` (expect 0).
+   - **Images are scanned as text for shell commands.** The portal flagged the icon twice as "Contains a download-and-run command", shown to reviewers and users as an install-time risk:
+     1. The C2PA provenance chunk (`caBX`, written by AI image tools) holds the string `curl` and some URLs. Stripping every chunk but `IHDR`, `IDAT` and `IEND` removed it.
+     2. The compressed pixel data of the 1.3 MB true-color PNG happened to contain the bytes `|SH`, read as a pipe into `sh`. Random bytes in a large compressed image can form such a sequence.
+
+     `assets/icons/shimaenaga.png` is now a 64-color palette PNG (1024 × 1024, about 730 KB, no metadata), which looks the same for this flat illustration and gives far fewer bytes to misread. Before using a new image, check it:
+
+     ```bash
+     LC_ALL=C grep -c -aiE '\|[[:space:]]*(ba|z|da)?sh([^[:alnum:]]|$)|curl|wget|https?://|iex|irm' <file>   # expect 0
+     ```
+
+     Re-validate in the portal before the first save, since the icon cannot be changed afterwards. The README must not name the icon file either (see the next point).
+   - Do not name `.claude-plugin/icon.png` or other plugin images in the plugin's README, Changelog included: the portal reported "Image or font file that the plugin's code could run" for `README.md` after the image itself had moved out of the plugin, and the only remaining mention was the icon's path in the Changelog.
    - The GitHub avatar (`gh api users/yn01`, `avatar_url`) is only 400 px: too small.
    - Keep file mode 644. Files from `~/.claude/uploads/` arrive as 600.
 
@@ -110,4 +121,4 @@ Limits: one submission per repository and plugin folder; 10 submissions per orga
 | Plugin | Version | Date | Result |
 |---|---|---|---|
 | duet-proxy | 0.1.2 | 2026-12-19 | Portal validation only (not saved): 4 blocking, 7 will be refused, 3 warnings. |
-| duet-proxy | 0.1.3 | 2026-12-19 | PR #40: removed `allowed-tools` and `network`, moved the README image out of the plugin, hooks as `command` + `args`, icon without metadata. The hooks, scripts and the AskUserQuestion answer stay, to be appealed. Awaiting merge and Re-validate. |
+| duet-proxy | 0.1.3 | 2026-12-19 | PR #40: removed `allowed-tools` and `network`, moved the README image out of the plugin, hooks as `command` + `args`, icon without metadata. Re-validate (`main @ e7549d8`): 2 blocking (command hooks, scripts), 3 will be refused (hook approves tool calls, README names an image, scripts not followed), 3 warnings (guard hook not inspected, icon `\|SH` bytes, credential). |
