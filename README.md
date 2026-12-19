@@ -84,7 +84,7 @@ Shows how jev-dispatch judged each prompt and each subagent launch of the curren
 /plugin install dispatch-meter
 ```
 
-### [duet-proxy](./plugins/duet-proxy) `v0.1.3`
+### [duet-proxy](./plugins/duet-proxy) `v0.1.4`
 
 Answer-first for Claude Code questions, with Claude Duet for the rest.
 
@@ -208,6 +208,7 @@ Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, C
 ## Changelog
 
 ### 2026-12-19
+- Update **duet-proxy** v0.1.4 — plugin directory review fixes: the listing icon is re-encoded as a palette PNG with the same look, and the README names no image file inside the plugin
 - Update **duet-proxy** v0.1.3 — plugin directory review fixes: commands drop `allowed-tools`, `network` leaves `plugin.json` and the README gains a "Data sent" section, hooks run as `node` with the script in `args`, the overview image moves out of the plugin folder, and the icon has no metadata chunks
 - Docs: plugin directory submission guide (`docs/directory-submission.md`), including the developer portal's limits for non-Verified organizations, and the shared listing icon (`assets/icons/shimaenaga.png`, metadata stripped)
 - Update **duet-proxy** v0.1.2 — plugin directory preparation: listing icon, `network.hosts` declares `api.anthropic.com` for the judge, one-step install line in the README, and the description says "Duet" in place of "Claude Duet"
