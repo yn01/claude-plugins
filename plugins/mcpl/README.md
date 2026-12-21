@@ -123,5 +123,8 @@ Claude CodeのMCPサーバーログは以下の2箇所に出力される:
 
 ## Changelog
 
+### v1.1.0 — 2026-12-21
+- Plugin directory review fixes: the command no longer pre-approves `Bash`, so Claude Code asks before each shell command it runs; MIT license added; listing icon added; empty `hooks/hooks.json` removed
+
 ### v1.0.0 — 2026-04-03
 - Initial release
