@@ -1,6 +1,6 @@
 ---
 description: Interactively browse MCP server tools and their input schemas
-allowed-tools: Bash, Read, Glob
+allowed-tools: Read, Glob
 argument-hint: "[--server <name>]"
 ---
 
