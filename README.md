@@ -164,7 +164,7 @@ Call any tool with explicit arguments for scripted use, or use interactive mode 
 /plugin install mcpr
 ```
 
-### [mcpx](./plugins/mcpx) `v1.0.0`
+### [mcpx](./plugins/mcpx) `v1.1.0`
 
 Interactively explore MCP server tools and their input schemas.
 
@@ -216,6 +216,9 @@ Versions follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
 Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, Claude Code falls back to the git commit SHA.
 
 ## Changelog
+
+### 2026-12-21
+- Update **mcpx** v1.1.0 — plugin directory review fixes: the command pre-approves only `Read`, `Glob`; Claude Code now asks before each shell command; MIT license and listing icon added, empty `hooks/hooks.json` removed
 
 ### 2026-12-20
 - Docs: submission guide records the duet-proxy-light submission, the portal's six steps as they appear, validating a PR branch before merging, and how to check a skill headless
