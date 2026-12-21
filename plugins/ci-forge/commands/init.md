@@ -1,6 +1,6 @@
 ---
 description: Install self-contained GitHub Actions CI workflows (marketplace-validate, repo-hygiene) into this repository
-allowed-tools: Bash, Read, Write, Glob, AskUserQuestion
+allowed-tools: Read, Glob
 argument-hint: "[marketplace|hygiene|both]"
 ---
 # /ci-forge:init
@@ -15,6 +15,8 @@ Install ready-to-run GitHub Actions workflows into the current repository's `.gi
 **Usage:**
 - `/ci-forge:init` — detect the repo type and ask which profile(s) to install
 - `/ci-forge:init both` — install both without asking
+
+Only reading files is pre-approved. Running git, writing the workflow files and asking the user each go through Claude Code's normal permission prompt.
 
 ---
 

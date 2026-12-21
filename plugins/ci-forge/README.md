@@ -3,7 +3,7 @@
 Install self-contained GitHub Actions CI into any repository with one command. No reusable-workflow references, no third-party actions beyond `actions/checkout`, no secrets.
 
 ```
-/plugin install ci-forge
+/plugin install ci-forge --marketplace yn01/claude-plugins
 ```
 
 ## How it works
@@ -40,6 +40,8 @@ git add .github/workflows/ && git commit -m "ci: add ci-forge workflows" && git 
 
 Workflows trigger on pushes and pull requests to `main`.
 
+The command pre-approves only reading files, so Claude Code asks before it runs git, writes the workflow files or asks which profile to install.
+
 ## Updating
 
 Installed workflows are snapshots — they do not change when this plugin updates. To pick up new workflow versions:
@@ -54,6 +56,10 @@ Installed workflows are snapshots — they do not change when this plugin update
 - The version-consistency job is a server-side port of this repository's local `hooks/pre-commit` check, diffing against the PR base branch.
 
 ## Changelog
+
+### v1.2.0
+
+- Plugin directory preparation: `/ci-forge:init` pre-approves only `Read` and `Glob`; running git, writing the workflow files and asking which profile to install now go through Claude Code's normal permission prompt. `plugin.json` declares `"license": "MIT"`, the plugin carries a listing icon, and the README install line names the marketplace. The workflow templates are unchanged.
 
 ### v1.1.1
 
