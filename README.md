@@ -218,7 +218,7 @@ Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, C
 ## Changelog
 
 ### 2026-12-21
-- Update **ci-forge** v1.2.0 — plugin directory preparation: `/ci-forge:init` pre-approves only `Read` and `Glob` (git, file writes and the profile question go through the normal permission prompt), `plugin.json` declares `"license": "MIT"`, and the plugin carries the shared listing icon; workflow templates unchanged
+- Update **ci-forge** v1.2.0 — plugin directory preparation: `/ci-forge:init` pre-approves only `Read` and `Glob` (git, file writes and the profile question go through the normal permission prompt), `plugin.json` declares `"license": "MIT"`, the plugin carries the shared listing icon, and marketplace-validate installs the Claude Code CLI from npm again (no download-and-run command in the template)
 
 ### 2026-12-20
 - Docs: submission guide records the duet-proxy-light submission, the portal's six steps as they appear, validating a PR branch before merging, and how to check a skill headless
