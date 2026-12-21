@@ -1,59 +1,59 @@
 # mcpl — MCP Log Tail
 
-MCPサーバーのstderrログをリアルタイムでtailして整形表示するClaude Codeプラグイン。
+A Claude Code plugin that tails MCP server stderr logs in real time and shows them formatted.
 
-## 他のMCPプラグインとの役割分担
+## Role vs the other MCP plugins
 
-| プラグイン | 役割 |
+| Plugin | Role |
 |-----------|------|
-| **mcpa** | MCPサーバーをClaude Codeに登録する |
-| **mcpd** | MCP設定・接続・ツール一覧を診断する |
-| **mcpx** | MCPサーバーのツールとスキーマを対話的に探索する |
-| **mcpr** | MCPサーバーのツールを直接実行して結果を確認する |
-| **mcpg** | MCPサーバーのスキャフォルドをコード生成する |
-| **mcpl** | MCPサーバーのstderrログをリアルタイムで監視する |
+| **mcpa** | Register MCP servers with Claude Code |
+| **mcpd** | Diagnose MCP configuration, connectivity and tool lists |
+| **mcpx** | Explore MCP server tools and their schemas interactively |
+| **mcpr** | Run MCP server tools directly and check the results |
+| **mcpg** | Generate MCP server scaffolds |
+| **mcpl** | Watch MCP server stderr logs in real time |
 
-## 前提条件
+## Prerequisites
 
 - macOS
-- Claude Code がインストール済みであること
-- 対象MCPサーバーのログが以下のいずれかに出力されていること:
-  - `~/Library/Logs/Claude/mcp-server-<name>.log`（Claude Desktop）
-  - `~/.claude/logs/mcp-server-<name>.log`（Claude Code）
+- Claude Code installed
+- The target MCP server writes its log to one of:
+  - `~/Library/Logs/Claude/mcp-server-<name>.log` (Claude Desktop)
+  - `~/.claude/logs/mcp-server-<name>.log` (Claude Code)
 
-## インストール
+## Installation
 
 ```
 /plugin marketplace add yn01/claude-plugins
 /plugin install mcpl
 ```
 
-## コマンド
+## Commands
 
-### `/mcpl:tail` — ログをリアルタイム表示
+### `/mcpl:tail` — Show logs in real time
 
-#### 引数なし（全サーバーモード）
+#### No arguments (all-servers mode)
 
-設定ファイルに登録されているすべてのMCPサーバーのログを統合表示する。
+Shows the logs of every MCP server registered in the configuration files in one combined view.
 
 ```
 /mcpl:tail
 ```
 
-読み込む設定ファイル（順に探索）:
+Configuration files read (searched in order):
 - `~/Library/Application Support/Claude/claude_desktop_config.json`
 - `~/.claude/claude_desktop_config.json`
 - `~/.claude.json`
-- `.mcp.json`（カレントディレクトリ）
-- `.claude/settings.json`（カレントディレクトリ）
+- `.mcp.json` (current directory)
+- `.claude/settings.json` (current directory)
 
-出力例:
+Example output:
 
 ```
 📋 MCP Log Tail
 ══════════════════════════════════════
-対象サーバー: github, filesystem, notion
-Ctrl+C で終了
+Servers: github, filesystem, notion
+Press Ctrl+C to stop
 ──────────────────────────────────────
 
 [14:32:01] [github]      Server started on stdio
@@ -67,25 +67,25 @@ Ctrl+C で終了
 [14:32:15] [filesystem]  ✓ OK (12ms)
 ```
 
-#### `--server <name>`（単一サーバーモード）
+#### `--server <name>` (single-server mode)
 
-特定サーバーのログのみを表示する。サーバー名プレフィックスは省略される。
+Shows the log of one server only. The server-name prefix is left out.
 
 ```
 /mcpl:tail --server github
 /mcpl:tail --server my-api-server --lines 50
 ```
 
-オプション:
-- `--server <name>` — 対象のMCPサーバー名
-- `--lines <n>` — 遡って表示する過去ログの行数（デフォルト: 20）
+Options:
+- `--server <name>` — the MCP server to watch
+- `--lines <n>` — how many past log lines to show first (default: 20)
 
-出力例:
+Example output:
 
 ```
 📋 MCP Log Tail — github
 ══════════════════════════════════════
-Ctrl+C で終了
+Press Ctrl+C to stop
 ──────────────────────────────────────
 
 [14:32:01] Server started on stdio
@@ -94,37 +94,37 @@ Ctrl+C で終了
 [14:32:06] ✓ Returned 10 results (230ms)
 ```
 
-## ログファイルのパス
+## Log file paths
 
-Claude CodeのMCPサーバーログは以下の2箇所に出力される:
+MCP server logs are written to these two places:
 
-| 環境 | パス |
+| Environment | Path |
 |------|------|
 | Claude Desktop (macOS) | `~/Library/Logs/Claude/mcp-server-<name>.log` |
 | Claude Code | `~/.claude/logs/mcp-server-<name>.log` |
 
-両方のパスを探索し、存在するファイルをtailする。見つからない場合:
+Both paths are searched, and every file that exists is tailed. When none is found:
 
 ```
-⚠️  github: ログファイルが見つかりません
-    試したパス:
+⚠️  github: log file not found
+    Paths tried:
       ~/Library/Logs/Claude/mcp-server-github.log
       ~/.claude/logs/mcp-server-github.log
 ```
 
-## ログレベルのアイコン
+## Log level icons
 
-| アイコン | 対象キーワード |
+| Icon | Matched keywords |
 |---------|--------------|
-| ❌ | `ERROR`、`error` を含む行 |
-| ⚠️ | `WARN`、`warning` を含む行 |
-| ℹ️ | `INFO`、`info` を含む行 |
-| （なし） | その他 |
+| ❌ | Lines containing `ERROR` or `error` |
+| ⚠️ | Lines containing `WARN` or `warning` |
+| ℹ️ | Lines containing `INFO` or `info` |
+| (none) | Anything else |
 
 ## Changelog
 
 ### v1.1.0 — 2026-12-21
-- Plugin directory review fixes: the command no longer pre-approves `Bash`, so Claude Code asks before each shell command it runs; MIT license added; listing icon added; empty `hooks/hooks.json` removed
+- Plugin directory review fixes: the command no longer pre-approves `Bash`, so Claude Code asks before each shell command it runs; MIT license added; listing icon added; empty `hooks/hooks.json` removed; README translated into English
 
 ### v1.0.0 — 2026-04-03
 - Initial release
