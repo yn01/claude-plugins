@@ -1,6 +1,6 @@
 ---
 description: Diagnose MCP server configuration, connectivity, environment variables, and available tools
-allowed-tools: Bash, Read, Glob, Grep
+allowed-tools: Read, Glob, Grep
 argument-hint: "[--server <name>] [--scope global|project]"
 ---
 
