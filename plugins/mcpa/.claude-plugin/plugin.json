@@ -1,7 +1,10 @@
 {
   "name": "mcpa",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Add a stdio MCP server to Claude Code interactively or with arguments",
-  "author": {"name": "Yohei Nakanishi"},
-  "commands": "./commands"
+  "author": {
+    "name": "Yohei Nakanishi"
+  },
+  "commands": "./commands",
+  "license": "MIT"
 }

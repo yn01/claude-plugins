@@ -1,6 +1,5 @@
 ---
 description: Add a stdio MCP server to Claude Code interactively or with arguments
-allowed-tools: Bash
 argument-hint: "[--name <name> --command <cmd> [--args <args>] [--env KEY=VALUE] [--scope user|project]]"
 ---
 
