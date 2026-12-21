@@ -1,6 +1,5 @@
 ---
 description: Tail and display MCP server stderr logs in real time
-allowed-tools: Bash
 argument-hint: "[--server <name>] [--lines <n>]"
 ---
 
