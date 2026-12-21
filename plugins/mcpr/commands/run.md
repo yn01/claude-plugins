@@ -1,6 +1,6 @@
 ---
 description: Run an MCP server tool directly and inspect the response
-allowed-tools: Bash, Read, Glob
+allowed-tools: Read, Glob
 argument-hint: "[--server <name> --tool <name> [--args <json>]]"
 ---
 
