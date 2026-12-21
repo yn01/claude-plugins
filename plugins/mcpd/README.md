@@ -99,6 +99,9 @@ Displays the list of tools registered in each MCP server. Uses `claude mcp list`
 
 ## Changelog
 
+### v1.1.0 — 2026-12-21
+- Plugin directory review fixes: the command pre-approves only `Read`, `Glob`, `Grep`; Claude Code now asks before each shell command; MIT license added; listing icon added; empty `hooks/hooks.json` removed; the original build request note (`mcp-doctor-plugin-request.md`) removed from the plugin
+
 ### v1.0.1 — 2026-04-01
 - Fix: add `~/.claude.json` to global config search paths to detect servers registered via `claude mcp add --scope user`
 
