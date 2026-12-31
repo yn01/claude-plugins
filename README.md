@@ -114,7 +114,7 @@ Provide a content file and the plugin designs a story-driven slide structure, pr
 /plugin install genpptx
 ```
 
-### [mcpa](./plugins/mcpa) `v1.0.0`
+### [mcpa](./plugins/mcpa) `v1.1.0`
 
 Add a stdio MCP server to Claude Code interactively or with arguments.
 
@@ -216,6 +216,9 @@ Versions follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
 Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, Claude Code falls back to the git commit SHA.
 
 ## Changelog
+
+### 2026-12-21
+- Update **mcpa** v1.1.0 — plugin directory review fixes: the command no longer pre-approves `Bash`, so Claude Code asks before each shell command it runs; MIT license and listing icon added, empty `hooks/hooks.json` removed
 
 ### 2026-12-20
 - Docs: submission guide records the duet-proxy-light submission, the portal's six steps as they appear, validating a PR branch before merging, and how to check a skill headless
