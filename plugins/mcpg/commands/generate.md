@@ -1,6 +1,6 @@
 ---
 description: Generate MCP server scaffold and tool implementation code from a natural language description
-allowed-tools: Bash, Read, Write, Edit
+allowed-tools: Read
 argument-hint: "[--name <name> --lang <typescript|python> --description <text>]"
 ---
 

@@ -123,5 +123,8 @@ claude mcp add <server-name> python server.py
 
 ## Changelog
 
+### v1.1.0 — 2026-12-21
+- Plugin directory review fixes: the command pre-approves only `Read`; Claude Code now asks before each shell command or file write; MIT license added; listing icon added; empty `hooks/hooks.json` removed
+
 ### v1.0.0 — 2026-04-02
 - Initial release
