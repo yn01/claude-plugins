@@ -84,7 +84,7 @@ Shows how jev-dispatch judged each prompt and each subagent launch of the curren
 /plugin install dispatch-meter
 ```
 
-### [duet-proxy](./plugins/duet-proxy) `v0.1.4`
+### [duet-proxy](./plugins/duet-proxy) `v0.1.5`
 
 Answer-first for Claude Code questions, with Claude Duet for the rest.
 
@@ -216,6 +216,9 @@ Versions follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
 Version is declared in each plugin's `.claude-plugin/plugin.json`. If omitted, Claude Code falls back to the git commit SHA.
 
 ## Changelog
+
+### 2027-01-01
+- Update **duet-proxy** v0.1.5 — README: a "Light edition" section on duet-proxy-light, the Markdown-only edition listed in Anthropic's plugin directory, with the differences and the directory install command
 
 ### 2026-12-20
 - Docs: submission guide records the duet-proxy-light submission, the portal's six steps as they appear, validating a PR branch before merging, and how to check a skill headless
