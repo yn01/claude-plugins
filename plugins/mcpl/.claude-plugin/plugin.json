@@ -1,7 +1,10 @@
 {
   "name": "mcpl",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tail and display MCP server stderr logs in real time",
-  "author": {"name": "Yohei Nakanishi"},
-  "commands": "./commands"
+  "author": {
+    "name": "Yohei Nakanishi"
+  },
+  "commands": "./commands",
+  "license": "MIT"
 }
