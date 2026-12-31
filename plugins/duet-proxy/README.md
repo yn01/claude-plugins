@@ -12,7 +12,7 @@ The aim is less of your time on routine questions, with your judgement still on 
 
 ## Light edition
 
-**[duet-proxy-light](https://github.com/yn01/claude-plugins/tree/main/plugins/duet-proxy-light)** is a Markdown-only edition, listed in Anthropic's plugin directory. You can install it from the directory:
+**[duet-proxy-light](https://github.com/yn01/claude-plugins/tree/main/plugins/duet-proxy-light)** is a Markdown-only edition, listed in Anthropic's plugin directory. Install it from its [directory page](https://claude.ai/customize/plugins/id/7aebe0cd-b14c-4d10-abd3-5a798f481411%40anthropic-plugin-directory), or in Claude Code:
 
 ```
 /plugin install duet-proxy-light@anthropic-plugin-directory
