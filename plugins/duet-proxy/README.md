@@ -10,6 +10,24 @@ The aim is less of your time on routine questions, with your judgement still on 
 /plugin install duet-proxy --marketplace yn01/claude-plugins
 ```
 
+## Light edition
+
+**[duet-proxy-light](https://github.com/yn01/claude-plugins/tree/main/plugins/duet-proxy-light)** is a Markdown-only edition, listed in Anthropic's plugin directory. You can install it from the directory:
+
+```
+/plugin install duet-proxy-light@anthropic-plugin-directory
+```
+
+| | duet-proxy | duet-proxy-light |
+|---|---|---|
+| Made of | Hooks and scripts | One skill and commands, Markdown only |
+| Who checks your rules | A hook, on every `AskUserQuestion` call | Claude, by following the skill's instructions, so it is less strict |
+| Guardrail and safety net | In code | Instructions to Claude |
+| Record of automatic answers | Journal on disk, across sessions | A line in the session, no journal |
+| Where to get it | This marketplace | Anthropic's plugin directory or this marketplace |
+
+Both read the same rule files, so you can move between them without rewriting your rules. Use one at a time.
+
 ## What happens to a question
 
 ```
@@ -202,6 +220,10 @@ cd plugins/duet-proxy && node --test
 The tests feed hook JSON on stdin and check the output, with a fake `claude` as the judge.
 
 ## Changelog
+
+### v0.1.5
+
+- README: a "Light edition" section on duet-proxy-light, the Markdown-only edition listed in Anthropic's plugin directory, with how the two differ and how to install it from there. No change in behavior.
 
 ### v0.1.4
 
