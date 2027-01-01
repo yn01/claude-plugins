@@ -1,7 +1,8 @@
 {
   "name": "ci-forge",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Self-contained GitHub Actions CI templates — marketplace validation and repo hygiene — installed into any repo with one command",
   "author": {"name": "Yohei Nakanishi"},
+  "license": "MIT",
   "commands": "./commands"
 }

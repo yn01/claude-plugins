@@ -1,9 +1,9 @@
 # ci-forge
 
-Install self-contained GitHub Actions CI into any repository with one command. No reusable-workflow references, no third-party actions beyond `actions/checkout`, no secrets.
+Install self-contained GitHub Actions CI into any repository with one command. No reusable-workflow references, no third-party actions beyond `actions/checkout` and `actions/setup-node`, no secrets.
 
 ```
-/plugin install ci-forge
+/plugin install ci-forge --marketplace yn01/claude-plugins
 ```
 
 ## How it works
@@ -40,6 +40,8 @@ git add .github/workflows/ && git commit -m "ci: add ci-forge workflows" && git 
 
 Workflows trigger on pushes and pull requests to `main`.
 
+The command pre-approves only reading files, so Claude Code asks before it runs git, writes the workflow files or asks which profile to install.
+
 ## Updating
 
 Installed workflows are snapshots — they do not change when this plugin updates. To pick up new workflow versions:
@@ -55,9 +57,14 @@ Installed workflows are snapshots — they do not change when this plugin update
 
 ## Changelog
 
+### v1.2.0
+
+- Plugin directory preparation: `/ci-forge:init` pre-approves only `Read` and `Glob`; running git, writing the workflow files and asking which profile to install now go through Claude Code's normal permission prompt. `plugin.json` declares `"license": "MIT"`, the plugin carries a listing icon, and the README install line names the marketplace.
+- `marketplace-validate`: the Claude Code CLI is installed with `npm install -g @anthropic-ai/claude-code` again (with the `actions/setup-node` step, Node 20), so the template carries no download-and-run command. The npm package may trail the latest release, so CI can validate with a slightly older validator. Re-run `/ci-forge:init` to pick this up.
+
 ### v1.1.1
 
-- `marketplace-validate`: the Claude Code CLI is now installed with the native installer (`curl -fsSL https://claude.ai/install.sh | bash`, unpinned latest release; `~/.local/bin` added to `GITHUB_PATH`) instead of `npm install -g`, because the npm package lagged behind (2.1.197 vs 2.1.285) and CI validated with an outdated validator. The `actions/setup-node` step is dropped. Re-run `/ci-forge:init` to pick this up.
+- `marketplace-validate`: the Claude Code CLI is now installed with the native installer (unpinned latest release; `~/.local/bin` added to `GITHUB_PATH`) instead of `npm install -g`, because the npm package lagged behind (2.1.197 vs 2.1.285) and CI validated with an outdated validator. The `actions/setup-node` step is dropped. Re-run `/ci-forge:init` to pick this up.
 
 ### v1.1.0
 

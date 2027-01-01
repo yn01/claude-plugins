@@ -1,11 +1,11 @@
 ---
 description: Install self-contained GitHub Actions CI workflows (marketplace-validate, repo-hygiene) into this repository
-allowed-tools: Bash, Read, Write, Glob, AskUserQuestion
+allowed-tools: Read, Glob
 argument-hint: "[marketplace|hygiene|both]"
 ---
 # /ci-forge:init
 
-Install ready-to-run GitHub Actions workflows into the current repository's `.github/workflows/`. The workflow definitions are embedded in this command (see the Templates section below) — they are fully self-contained: no reusable-workflow references, no third-party actions beyond `actions/checkout`, and no secrets required.
+Install ready-to-run GitHub Actions workflows into the current repository's `.github/workflows/`. The workflow definitions are embedded in this command (see the Templates section below) — they are fully self-contained: no reusable-workflow references, no third-party actions beyond `actions/checkout` and `actions/setup-node`, and no secrets required.
 
 **Profiles:**
 - `marketplace` — `marketplace-validate.yml`: CI for Claude Code plugin marketplace repos (strict plugin validation, JSON syntax, marketplace completeness, version-consistency on PRs)
@@ -15,6 +15,8 @@ Install ready-to-run GitHub Actions workflows into the current repository's `.gi
 **Usage:**
 - `/ci-forge:init` — detect the repo type and ask which profile(s) to install
 - `/ci-forge:init both` — install both without asking
+
+Only reading files is pre-approved. Running git, writing the workflow files and asking the user each go through Claude Code's normal permission prompt.
 
 ---
 
@@ -74,10 +76,10 @@ Tell the user:
 #                         listed in .github/validate-strict-exempt.txt (optional) are known
 #                         failures with a deferred fix: they are reported as EXEMPT and never
 #                         block the job, but the job fails if an exempt plugin now passes
-#                         --strict (stale exemption). The Claude Code CLI is installed with
-#                         the native installer (claude.ai/install.sh), unpinned (latest release)
-#                         on purpose, so results can change with new Claude Code releases; the
-#                         CLI version is printed at the start of the job.
+#                         --strict (stale exemption). The Claude Code CLI is installed from
+#                         npm (@anthropic-ai/claude-code), unpinned (latest) on purpose, so
+#                         results can change with new Claude Code releases; the CLI version is
+#                         printed at the start of the job.
 #   json-syntax         : jq syntax check on marketplace.json / plugin.json / hooks.json
 #   completeness        : every plugins/<dir>/ must have a marketplace.json entry
 #   version-consistency : on PRs, plugin changes must bump the version in BOTH the
@@ -101,11 +103,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Install Claude Code CLI
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          export PATH="$HOME/.local/bin:$PATH"
+          npm install -g @anthropic-ai/claude-code
           claude --version
       - name: Validate marketplace (--strict)
         run: claude plugin validate --strict .
